@@ -17,7 +17,9 @@ dependencies = [
     "langchain-core>=1.8.1",
     "langchain-openai>=1.8.0",
     "langchain-text-splitters>=1.1.3",
+    "langfuse>=5.2.0",
     "langgraph>=1.2.22",
+    "mlflow>=3.18.0",
     "python-dotenv>=1.2.4",
     "streamlit>=1.67.0",
 ]
@@ -26,5 +28,8 @@ dependencies = [
 llmops-rag-app = "llmops_rag_app:main"
 
 [build-system]
-requires = ["uv_build>=0.13.7,<0.14.0"]
-build-backend = "uv_build"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.batch.build.targets.wheel]
+packages = ["src/api","src/llmops_rag_app","src/data","src/evals","src/config"]
