@@ -15,11 +15,9 @@ def generate_golden_dataset():
 
     # Define Root Path of the project
     ROOT_PATH = Path(__file__).resolve().parent.parent.parent
-    print("ROOT_PATH: ",ROOT_PATH)
 
     # Defines the path to the goldens directory
     GOLDENS_DIR= ROOT_PATH/"data"/"evaluation"/"goldens"
-    print("GOLDENS_DIR: ",GOLDENS_DIR)
 
     # Defines path of the processed text documents
     DOCS_PATH = ROOT_PATH/"data"/"processed"

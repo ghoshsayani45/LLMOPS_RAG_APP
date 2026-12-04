@@ -5,17 +5,17 @@ from config.parameter_config import params_config
 from langfuse import get_client
 from dotenv import load_dotenv
 from typing import Literal
-import pprint
 import json
 import mlflow
 import logging
+import dagshub
 from logging import INFO
+from utils.mlflow_utils import log_run_info
 
 # load the api keys
 load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
-RESULTS_DIR = ROOT_DIR / "evaluation_results"
 
 # Function to flatten all nested configs listed in params.yaml file
 def flatten_params(params_dict: dict) -> dict:
@@ -95,7 +95,11 @@ def return_code_files():
 
 if __name__ == "__main__":
 
+    # initialize dagshub and mlflow
+   # dagshub.init(repo_owner="ghoshsayani45", repo_name="llmops_rag_app", mlflow=True)
+
     # Set the tracking server
+    #mlflow.set_tracking_uri("https://dagshub.com/ghoshsayani45/llmops_rag_app.mlflow")
     mlflow.set_tracking_uri("http://127.0.0.1:5000/")
 
     # Set the experiment name
@@ -113,57 +117,68 @@ if __name__ == "__main__":
     formatter = logging.Formatter(fmt="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
     handler.setFormatter(fmt = formatter)
 
-    # Get all the params
-    all_params = params_config.model_dump()
-    params_dict = flatten_params(all_params)
-    mlflow.log_params(params_dict)
-    logger.info("Parameters logged")
+    with mlflow.start_run() as run:
+        # Get all the params
+        all_params = params_config.model_dump()
+        params_dict = flatten_params(all_params)
+        mlflow.log_params(params_dict)
+        logger.info("Parameters logged")
 
-    # Generate Evaluation dataset
-    generate_evaluation_dataset()
-    logger.info("evaluation dataset created")
+        # Generate Evaluation dataset
+        generate_evaluation_dataset()
+        logger.info("evaluation dataset created")
 
-    # Run the eval pipeline
-    evaluate_app()
-    logger.info("evaluation_completed")
+        # Run the eval pipeline
+        evaluate_app()
+        logger.info("evaluation_completed")
 
-    # Paths for latest files
-    result_dir = ROOT_DIR/"evaluation_results"
-    report_dir = ROOT_DIR/"evaluation_reports"
+        # Paths for latest files
+        result_dir = ROOT_DIR/"evaluation_results"
+        report_dir = ROOT_DIR/"evaluation_reports"
 
-    # Get the latest files after eval pipeline
-    results_file = (result_dir / get_latest_results(result_dir,"*.json")).with_suffix(".json").as_posix()
-    report_file = (report_dir / get_latest_results(report_dir,"*.md")).with_suffix(".md").as_posix()
+        # Get the latest files after eval pipeline
+        results_file = (result_dir / get_latest_results(result_dir,"*.json")).with_suffix(".json").as_posix()
+        report_file = (report_dir / get_latest_results(report_dir,"*.md")).with_suffix(".md").as_posix()
 
-    # log the results
-    mlflow.log_artifact(results_file,"results")
-    mlflow.log_artifact(report_file,"reports")
-    logger.info("Results and report logged")
+        # log the results
+        mlflow.log_artifact(results_file,"results")
+        mlflow.log_artifact(report_file,"reports")
+        logger.info("Results and report logged")
 
-    # Log the metrics
-    metrics = get_metrics_from_results(results_file)
-    mlflow.log_metrics(metrics)
-    logger.info("Metrics logged")
+        # Log the metrics
+        metrics = get_metrics_from_results(results_file)
+        mlflow.log_metrics(metrics)
+        logger.info("Metrics logged")
 
-    # Log the system prompt
-    system_prompt =  import_system_prompt(params_config.rag_app.prompt_label)
-    mlflow.log_text(system_prompt,artifact_file="system_prompt.txt")
-    logger.info("System Prompt logged")
+        # Log the system prompt
+        system_prompt =  import_system_prompt(params_config.rag_app.prompt_label)
+        mlflow.log_text(system_prompt,artifact_file="system_prompt.txt")
+        logger.info("System Prompt logged")
 
-    # Log the datasets
-    eval_dataset_artifact = get_artifact_name(artifact_type="eval_dataset", save_artifact_dir="eval_dataset")
-    golden_dataset_artifact = get_artifact_name(artifact_type="golden_dataset", save_artifact_dir ="golden_dataset")
-    mlflow.log_artifact(eval_dataset_artifact[0],eval_dataset_artifact[1])
-    mlflow.log_artifact(golden_dataset_artifact[0],golden_dataset_artifact[1])
-    logger.info("logged evaluation and golden datasets")
+        # Log the datasets
+        eval_dataset_artifact = get_artifact_name(artifact_type="eval_dataset", save_artifact_dir="eval_dataset")
+        golden_dataset_artifact = get_artifact_name(artifact_type="golden_dataset", save_artifact_dir ="golden_dataset")
+        mlflow.log_artifact(eval_dataset_artifact[0],eval_dataset_artifact[1])
+        mlflow.log_artifact(golden_dataset_artifact[0],golden_dataset_artifact[1])
+        logger.info("logged evaluation and golden datasets")
 
-    # Log the code files
-    code_files = return_code_files()
+        # Log the code files
+        code_files = return_code_files()
 
-    for code_file in code_files:
-        mlflow.log_artifact(code_file,"code")
-    logger.info("code files logged")
+        for code_file in code_files:
+            mlflow.log_artifact(code_file,"code")
+        logger.info("code files logged")
 
+        #set tag for the run
+        mlflow.set_tag("stage","baseline")
+        mlflow.set_tag("phase","noise_threshold")
+
+    # extract info from run
+    run_id = run.info.run_id
+    run_name = run.info.run_name
+
+    # log to json file
+    log_run_info(run_id,run_name)
 
 
 

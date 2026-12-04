@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.14"
 dependencies = [
     "chromadb>=1.5.9",
+    "dagshub>=0.7.3",
     "deepeval>=4.3.4",
     "ipykernel>=7.4.0",
     "langchain>=1.5.0",

@@ -137,11 +137,3 @@ graph_builder.add_edge("augmentation", "generation")
 graph_builder.add_edge("generation", END)
 
 graph = graph_builder.compile()
-
-result = graph.invoke({
-    "query":"how much fine was imposed on the lawyer who used fake evidences from chatgpt"
-})
-
-print(result["response"])
-
-result["context"]

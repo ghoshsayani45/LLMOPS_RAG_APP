@@ -1,8 +1,8 @@
 [
     {
-        "input": "How do IPO demands for growth conflict with research uncertainty, and what shifts follow?",
-        "actual_output": "I don't know.",
-        "expected_output": "IPO pressure pushes companies to show growth, profits, and stability to the public, while research needs uncertainty, risk-taking, and experimentation. These two goals often conflict, so companies may slow research, focus more on products, or split into separate product and research teams.",
+        "input": "Contrast LLM eval with traditional ML: probabilistic outputs, semantic labels, and ground-truth issues?",
+        "actual_output": "Probabilistic outputs\n- Traditional ML: models usually predict a probability distribution over a fixed, small set of discrete classes (softmax for classification). Those probabilities are interpreted as confidence and are commonly evaluated with calibration, log-loss, accuracy, AUC, etc.\n- LLMs: produce probability distributions over a very large token vocabulary and generate sequences by sampling or beam search. Per-token probabilities compound across sequences, so likelihood/perplexity and decoding behavior matter. Generation decisions (sampling temperature, top-k/nucleus) change the realized outputs even with the same model probabilities.\n\nSemantic labels\n- Traditional ML: labels are often atomic and well-defined (labels like “cat” vs “dog,” numerical targets). Mapping from input to label is usually unambiguous for the task.\n- LLMs: outputs are free-form language with high semantic content and many valid ways to express the same meaning. Evaluating correctness requires semantic matching (paraphrase detection, entailment, human judgment) rather than exact label matching.\n\nGround-truth issues\n- Traditional ML: ground truth is typically a single annotated label per example; while labels can be noisy or subjective, there is often clear consensus and straightforward automated scoring.\n- LLMs: many outputs can be valid or partially valid, so a single “ground truth” is often inadequate. Collections of references, human preference judgments, or graded/scored criteria are needed. Some LLM failures are subtle (misleading but fluent answers), so automated comparison to a single reference can miss errors or overcount acceptable variations.\n\nPractical implications for evaluation\n- Use different metrics: classification metrics and calibration for traditional models; perplexity, but also semantic metrics (BLEU/ROUGE have limits), embedding/similarity scores, and human evaluation for LLMs.\n- Account for variability: evaluate multiple samples, use reference sets or human ratings, and test with adversarial and out-of-distribution prompts for LLMs.\n- Treat probabilities differently: sequence likelihoods are useful but don’t fully predict generation quality; calibration and selective-answering (abstain) are important for trustworthy LLM behavior.\n\nIn short: traditional ML evaluation assumes discrete, well-specified labels and interpretable probabilities; LLM evaluation must handle large token-level probabilities, semantically rich free-form outputs, and the lack of a single definitive ground truth.",
+        "expected_output": "Traditional ML evaluation is easier because outputs are usually deterministic and tied to fixed labels like 0/1, so you can compare against clear ground truth with simple metrics.\n\nLLM evaluation is harder because:\n- **Outputs are probabilistic and non-deterministic**: the same input can produce different valid answers.\n- **Labels are semantic, not fixed**: different text can still mean the same thing, so exact matching often fails.\n- **Ground truth is unclear**: there may be multiple correct responses, so judging correctness needs human-like intent/meaning evaluation rather than keyword matching.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -18,9 +18,9 @@
         "expectations": null
     },
     {
-        "input": "How to build repeatable LLM evals with business-defined “good” metrics?",
+        "input": "Why are LLM app input/output costs dynamic, even with max output caps?",
         "actual_output": "I don't know.",
-        "expected_output": "Build a representative dataset of user queries, define “good” based on your business use case, and then evaluate consistently against that dataset.  \nRepeatability comes from using the same evaluation set even if you change models, databases, or architecture. Metrics can include things like simplicity, use of examples, humor, and avoiding angry or abusive responses.",
+        "expected_output": "LLM app costs are dynamic because both **input length** and **output length** vary. Even if you set a **maximum output cap**, the model may return **less than that**, so you still can’t predict the exact cost in advance. Also, the **retrieved context** and overall compute can change from request to request, making usage and cost variable.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -36,9 +36,9 @@
         "expectations": null
     },
     {
-        "input": "What are programmatic, human, and model-graded LLM eval methods?",
+        "input": "How do LLM judges scale with structured scores/reasons, yet suffer self-bias, errors, and prompt sensitivity?",
         "actual_output": "I don't know.",
-        "expected_output": "Programmatic, human, and model-graded LLM eval methods are three ways to evaluate an LLM’s output:\n\n- **Programmatic/deterministic**: evaluation is done by code, like checking accuracy with Python.\n- **Human**: a person reviews the output and decides if it is good or not.\n- **Model-graded/LLM-graded**: another LLM evaluates the output, often using the **“LLM as a judge”** approach.\n\nThese methods answer the question: **who is executing the evaluation — a program, a human, or an LLM?**",
+        "expected_output": "LLM judges scale well because they can evaluate thousands of cases automatically and provide both a score and a reason in structured output. But they still have issues: they can favor their own style or outputs, make reasoning mistakes, and be highly sensitive to how the judge prompt is written. To reduce this, use a stronger model as judge, write a well-defined system prompt, and run multiple evaluations to average out bias.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -54,9 +54,9 @@
         "expectations": null
     },
     {
-        "input": "How does chunking split long transcripts for embedding, metadata storage, and retrieval in a RAG chatbot?",
+        "input": "Why is RAG taught in both LLM Ops and LLM Evals, and is it temporary?",
         "actual_output": "I don't know.",
-        "expected_output": "Chunking breaks a long transcript into smaller logical pieces, like 10-minute chunks from a 2-hour video.  \n\n- **For embedding:** each chunk is sent to the embedding model separately, which converts the text into numbers while capturing its semantic meaning.  \n- **For storage:** the resulting embeddings are saved in a vector database, along with **metadata** like the original chunk text.  \n- **For retrieval:** when a user asks a question, the chatbot searches the stored vectors and retrieves the most relevant chunk to answer from.",
+        "expected_output": "RAG is taught in both courses because both started around the same time and, for now, both need RAG for their respective topics. In LLM Ops, they’ll move on to other things soon, while in LLM Evals, RAG will be revisited multiple times as part of the full evaluation coverage. So yes, this overlap is temporary and should resolve within a week or two.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -72,9 +72,9 @@
         "expectations": null
     },
     {
-        "input": "What was the first surprise about the LLM Ops course schedule?",
+        "input": "How do general AI ethics rules differ from CampusX-specific guidelines in scope and adaptability?",
         "actual_output": "I don't know.",
-        "expected_output": "The first surprise was that the LLM Ops course would be created in live mode.",
+        "expected_output": "General AI ethics rules are broad, common rules that apply everywhere, like avoiding bias, racism, or hallucinations. CampusX-specific guidelines would be narrower and customized for CampusX’s needs, such as how to explain concepts, use examples, or follow its own course standards. So, general rules are universal, while CampusX guidelines are more specific and adaptable to that organization.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -90,9 +90,9 @@
         "expectations": null
     },
     {
-        "input": "Which two chatbot apps—RAG course base and agentic project—will be built, and what roles do they serve?",
+        "input": "How are wrong monitored outputs flagged, and how is the dataset updated?",
         "actual_output": "I don't know.",
-        "expected_output": "We will build two chatbot apps:\n\n1. **RAG-based chatbot** — this will be the **base application during the course**. It will help us understand the full **LLM Ops workflow and pipeline**.\n2. **Agentic chatbot** — this will be the **final project application**. It will connect **tools** and include **memory** for the agent.\n\nSo, the RAG app is for learning the core flow, and the agentic app is for the course project.",
+        "expected_output": "Wrong outputs are flagged during monitoring by the process or team handling the cases, for example when a customer is routed to the wrong team. That mistake is then marked as an issue and added back into the dataset, so the dataset keeps getting updated with these failures and the system can be evaluated again.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -108,9 +108,9 @@
         "expectations": null
     },
     {
-        "input": "How does screen visibility compare to the June monthly class schedule?",
+        "input": "Compare the Air Canada, Chevrolet, and airline cases: how did poor LLM eval hurt each?",
         "actual_output": "I don't know.",
-        "expected_output": "The screen visibility is used to show the June monthly class schedule, so viewers can see which class is held on which day.",
+        "expected_output": "Poor LLM evaluation hurt each case differently:\n\n- **Air Canada:** The chatbot gave a wrong refund policy, and the company was held responsible in court. They had to pay the refund and faced reputational damage.\n- **Chevrolet:** A user jailbroke the dealership chatbot, which agreed to an absurd $1 car deal. It wasn’t a real sale, but the screenshots went viral and embarrassed the brand.\n- **Airline lawyer case:** ChatGPT hallucinated fake legal precedents, and the lawyer submitted them in court. The judge found out, and the lawyer was fined about **$5,000**.\n\nOverall, the poor evaluation led to **financial loss, legal trouble, and public embarrassment**.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -126,9 +126,9 @@
         "expectations": null
     },
     {
-        "input": "How does the 4.3 avg rating compare with the speaker’s 4.5 benchmark, and what explains the gap?",
+        "input": "What does LLM Ops cover beyond development, deployment, and management of LLMs?",
         "actual_output": "I don't know.",
-        "expected_output": "The 4.3 average is slightly below the speaker’s 4.5 benchmark, so it’s considered average, not quite “good” yet. The gap is explained by feedback on notes: they’re seen as too long, sometimes not available early enough, and there’s a mix of needs for AI-generated typed notes versus in-class handwritten notes.",
+        "expected_output": "LLM Ops also covers **LLMs in production**, including **fine-tuning**, **prompt engineering**, **LLM evaluation**, and the full lifecycle steps like **data processing, training, monitoring, and deployment**.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -144,9 +144,9 @@
         "expectations": null
     },
     {
-        "input": "How do AI agents and Claude Code compare as LLM harnesses, and what layers do they add?",
+        "input": "What is the first step in an online evaluation pipeline for a live chatbot, and why is it needed?",
         "actual_output": "I don't know.",
-        "expected_output": "AI agents and Claude Code are both **LLM harnesses**: engineering layered on top of a base model.\n\nThey add things like:\n- **Memory**\n- **Tool calling**\n- **Context engineering**\n- **Data/storage integration**\n\nSo the model is the core, and the harness is the extra system around it that changes how the model behaves and what it can do. Claude Code is one example of this kind of harness.",
+        "expected_output": "The first step is **logging**. It’s needed to record all live chatbot conversations, so nothing is lost and you have data to evaluate the system’s performance.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -162,9 +162,9 @@
         "expectations": null
     },
     {
-        "input": "Compare KB’s role vs text-to-vector conversion in retrieval: foundation vs similarity calculation?",
+        "input": "Compare Friday session topic, format, and stated time/duration with today’s nearest Friday.",
         "actual_output": "I don't know.",
-        "expected_output": "KB acts as the **foundation/base layer** for the chatbot’s knowledge, while **text-to-vector conversion** is the step that makes **similarity calculation possible** during retrieval.\n\n- **Knowledge base (KB):** stores the original knowledge the chatbot will answer from.\n- **Text-to-vector conversion:** turns the user query and stored text into numbers/vectors so you can calculate similarity using dot product, cosine similarity, or Euclidean distance.\n\nSo, **KB = foundation**, and **vector conversion = retrieval mechanism for matching the query to KB content**.",
+        "expected_output": "The Friday session is described as a **proper technical session on a new topic**, and it will be **live**. No exact time or duration is given in the context.\n\nAs for the nearest Friday, the only stated timing is **“we will meet on Friday”** and **“see you on Friday”**—so it refers to the next Friday session, but without a specific clock time or length.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -180,9 +180,9 @@
         "expectations": null
     },
     {
-        "input": "How do manual, historical-data, and synthetic-data methods differ in scalability and bias?",
+        "input": "Which news items and AI topics will Saturday’s AI Pulse cover?",
         "actual_output": "I don't know.",
-        "expected_output": "Manual and historical-data methods are limited in scalability and can suffer from human bias or limited coverage. Manual evaluation is especially hard to scale because it requires people to create and score many question-answer pairs. Historical data may also be biased if it reflects only a certain type of user or limited scenarios. Synthetic-data methods are more scalable because they are automated, and they reduce human involvement, though they depend on the quality of the synthetic generation approach.",
+        "expected_output": "Saturday’s AI Pulse will cover:\n\n- **AI news updates**\n- **AI concepts and architecture discussions**\n- Examples mentioned:\n  - **Diffusion Gamma** and its architecture\n  - **GLM2** and its **context engineering**\n\nIt will focus on giving both **news updates** and **conceptual clarity**.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -198,9 +198,9 @@
         "expectations": null
     },
     {
-        "input": "How do LangSmith online/offline evals differ, and how do production failures update offline data?",
+        "input": "How do depth, comparison, and breadth paths use 0.3/0.6/0.1 probs across 3 refinements?",
         "actual_output": "I don't know.",
-        "expected_output": "LangSmith offline evals run on your existing dataset before deployment, while online evals monitor real production behavior after deployment.  \n\nIf a failure is found in production, you can add that conversation or trace back into the offline dataset. Then future offline evaluations use this updated data, creating a self-improving loop of evaluation → deployment → failure collection → dataset update → re-evaluation.",
+        "expected_output": "Across 3 refinements, each step uses the same probability split:\n\n- **Depth path:** 0.3\n- **Comparison path:** 0.6\n- **Breadth path:** 0.1\n\nSo at each refinement stage, the input can go down one of these three paths based on those probabilities. Since there are **3 refinements**, this routing process can happen **three times**, and the output of one step becomes the input for the next.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -216,9 +216,9 @@
         "expectations": null
     },
     {
-        "input": "How do injection-phase comps compare with retriever-failure metrics vs generator/pipeline metrics in RAG eval?",
-        "actual_output": "I don't know.",
-        "expected_output": "Injection-phase components mainly show their impact in **retriever-failure metrics**. In RAG eval, you usually assess three layers:\n\n- **Retriever metrics**: best for seeing the downstream effect of injection-phase components\n- **Generator metrics**: check how well the answer is produced\n- **Pipeline metrics**: evaluate the full end-to-end RAG flow\n\nSo, if the goal is to understand the effect of injection-phase changes, focus primarily on **retriever scores**.",
+        "input": "Contrast app quality, safety, and ops, including fidelity, toxicity, and latency.",
+        "actual_output": "App quality, safety, and ops are different goals that overlap and trade off with each other. Brief contrasts and how fidelity, toxicity, and latency fit in:\n\n- App quality\n  - What it means: correctness, usefulness, user experience, and how well the app meets user needs.\n  - Related metric: fidelity — how closely outputs match the intended or true answer (accuracy, relevance, consistency).\n  - Tension: pushing for higher fidelity (more detailed/accurate answers) can increase complexity and cost, and may expose edge-case safety issues.\n\n- Safety\n  - What it means: preventing harm, avoiding offensive or dangerous outputs, enforcing policy and content constraints.\n  - Related metric: toxicity — presence of abusive, hateful, or otherwise harmful content; safety systems aim to reduce toxicity.\n  - Tension: strict safety filters can block or sanitize content and sometimes reduce perceived quality (false positives). Safety checks can also add processing steps that affect latency.\n\n- Ops (operations)\n  - What it means: reliability, uptime, scalability, monitoring, incident response, cost control, and performance engineering.\n  - Related metric: latency — the time it takes the system to respond; ops is responsible for keeping latency low and services available.\n  - Tension: operational choices (replication, caching, smaller models) trade off cost, fidelity, and sometimes safety (e.g., a faster but smaller model may be less accurate or less safe).\n\nKey trade-offs and interactions\n- Fidelity vs. latency: higher-fidelity models often take longer to run, increasing latency.\n- Safety vs. fidelity: aggressive content filtering can reduce harmful outputs but may also remove correct or useful content.\n- Safety vs. latency/ops: real-time safety checks add latency and operational complexity; offline checks reduce latency but increase safety risk.\n- Ops vs. fidelity/cost: keeping low latency and high availability can require simpler models, caching, or more infrastructure, which affects cost and possibly model fidelity.\n\nIn short: app quality focuses on usefulness and fidelity; safety focuses on preventing harmful/toxic outputs; ops focuses on delivering the service reliably and quickly (low latency). Design choices must balance these goals.",
+        "expected_output": "App quality is about whether the system does its job well: correct, relevant, complete, faithful, and grounded answers. Safety is about preventing harm, such as toxic, dangerous, biased output, privacy leaks, or jailbreaks. Ops is about running well in practice: fast, cheap, and reliable, including things like latency.",
         "retrieval_context": [],
         "context": null,
         "name": null,
@@ -234,9 +234,9 @@
         "expectations": null
     },
     {
-        "input": "How do Cloud for Excel skills differ from plugins, MCP, and session monitoring?",
+        "input": "Compare AI data center vs model-training shortages in water, electricity, and transformers.",
         "actual_output": "I don't know.",
-        "expected_output": "Cloud for Excel has different features for different tasks:\n\n- **Skills**: reusable instructions in a text/markdown file that tell Cloud how to handle a task, like cleaning bank data.\n- **Plugins**: used to extend Cloud with extra functionality.\n- **MCP**: used to bring data from MCP into Excel.\n- **Session monitoring**: used to track or monitor the session.\n\nSo, skills are mainly for **task instructions**, while plugins, MCP, and session monitoring are for **functionality, data access, and monitoring**.",
+        "expected_output": "AI data centers and model training both face major shortages, but in different ways:\n\n- **Water:** Data centers need huge amounts of **fresh water for cooling**. The context says a large AI factory may need **5 million gallons daily**, about the water used by **50,000 people**. Salt water is not a solution because it can **corrode chips**.\n- **Electricity:** Model training needs massive power. A single frontier model may require around **100 gigawatts**, and power companies may make firms **wait up to 5 years** because there isn’t enough grid capacity.\n- **Transformers:** Even if power exists, the hardware is a bottleneck. The context says it can take **3–4 years to make a single transformer**, limiting how fast electricity can be delivered.\n\nSo, **data centers are especially constrained by water**, while **model training is heavily constrained by electricity and transformer supply**.",
         "retrieval_context": [],
         "context": null,
         "name": null,

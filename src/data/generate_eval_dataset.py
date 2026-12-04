@@ -28,13 +28,9 @@ def generate_evaluation_dataset():
 
     # Create paths
     ROOT_DIR = Path(__file__).resolve().parent.parent.parent
-    print(ROOT_DIR)
 
     GOLDENS_PATH = ROOT_DIR / "data" / "evaluation" / "goldens" / "golden_dataset_final.json"
     EVALUATION_DATA_DIR = GOLDENS_PATH.parent.parent / "eval_dataset"
-
-    print("Goldens Path: ",GOLDENS_PATH)
-    print("Eval dataset dir: ",EVALUATION_DATA_DIR)
 
     # create directory
     EVALUATION_DATA_DIR.mkdir(exist_ok=True,parents=True)
@@ -42,15 +38,13 @@ def generate_evaluation_dataset():
     # dataset to read goldens from
     golden_dataset = EvaluationDataset()
     golden_dataset.add_goldens_from_json_file(file_path=GOLDENS_PATH)
-    print("golden_dataset loaded")
-
+    
     # dataset to hold produced test cases
     evaluation_dataset = EvaluationDataset()
 
 
     # Invoke the RAG Application
     for count, golden in enumerate(golden_dataset.goldens,1):
-        print("golden")
         final_state = graph.invoke({"query":golden.input})
         sleep(3)
         test_case = LLMTestCase(

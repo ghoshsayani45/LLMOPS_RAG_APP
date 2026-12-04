@@ -22,4 +22,4 @@ def load_config(params_path: Path|str):
         return params_config
 
 params_config = load_config(PARAMS_PATH)
-pprint.pprint(params_config)
+#pprint.pprint(params_config)
