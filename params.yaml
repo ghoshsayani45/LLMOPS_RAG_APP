@@ -1,11 +1,11 @@
 # application parameters
 rag_app:
-  prompt_label: staging
+  prompt_label: production
   llm: gpt-5-mini
-  embedding_model: text-embedding-3-small
-  embedding_dimensions: 1024
-  chunk_size: 250
-  chunk_overlap: 15
+  embedding_model: text-embedding-3-large
+  embedding_dimensions: 3072
+  chunk_size: 270
+  chunk_overlap: 30
   tokenizer_encoding: o200k_base
   collection_name: rag_demo
   search_type: similarity
@@ -20,17 +20,15 @@ golden_dataset:
   golden_dataset_filename: golden_dataset_final
   filtration_config:
     filtration_threshold: 0.6
-    max_quality_retires: 2
+    max_quality_retries: 2
     filtration_critic_model: gpt-5-mini
-
   evolution_config:
     num_evolutions: 2
-    evolutions: 
+    evolutions:
       multicontext: 0.1
       concretizing: 0.3
       constrained: 0.4
       comparative: 0.2
-  
   context_construction_config:
     context_critic_model: gpt-5.4-mini
     max_contexts_per_document: 1
@@ -51,7 +49,4 @@ evaluation:
     max_concurrent: 5
   display_config:
     results_dir: evaluation_results
-    reports_dir: evaluation_reports
-  
-
-
+    report_dir: evaluation_report

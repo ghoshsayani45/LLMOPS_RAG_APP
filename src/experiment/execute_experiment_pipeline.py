@@ -134,7 +134,7 @@ if __name__ == "__main__":
 
         # Paths for latest files
         result_dir = ROOT_DIR/"evaluation_results"
-        report_dir = ROOT_DIR/"evaluation_reports"
+        report_dir = ROOT_DIR/"evaluation_report"
 
         # Get the latest files after eval pipeline
         results_file = (result_dir / get_latest_results(result_dir,"*.json")).with_suffix(".json").as_posix()

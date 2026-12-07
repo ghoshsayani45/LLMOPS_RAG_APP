@@ -102,7 +102,7 @@ def evaluate_app():
                                     max_concurrent=async_params.max_concurrent),
             display_config=DisplayConfig(results_folder = (ROOT_DIR / display_params.results_dir).as_posix(),
                                         file_type="md",
-                                        file_output_dir = (ROOT_DIR / display_params.reports_dir).as_posix()),
+                                        file_output_dir = (ROOT_DIR / display_params.report_dir).as_posix()),
             cache_config = CacheConfig(write_cache=False,use_cache=False)
     )
 
