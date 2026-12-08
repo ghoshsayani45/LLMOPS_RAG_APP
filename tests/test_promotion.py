@@ -7,7 +7,7 @@ from utils.mlflow_utils import get_metrics_from_stage, get_run_by_stage, CHAMPIO
 from typing import Literal
 
 
-ROOT_DIR = Path(__file__).resolve().parent.parent
+ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 threshold_values_path = ROOT_DIR / "thresholds.json"
 
 NOISE_MULTIPLIER = 2
