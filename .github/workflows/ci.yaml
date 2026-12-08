@@ -80,7 +80,7 @@ jobs:
     env:
       # The gate only reads metrics already logged to MLflow; no OpenAI /
       # Langfuse / vector store needed. dagshub.init() needs just the token.
-      DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
+      #DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7 # v7.0.0
@@ -115,7 +115,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
+     # DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7 # v7.0.0
@@ -150,7 +150,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
+     # DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7 # v7.0.0
