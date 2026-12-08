@@ -45,7 +45,7 @@ def main() -> None:
     else:
         logger.info("No existing vector store to remove")
 
-    from app.vector_store import (
+    from llmops_rag_app.vector_store import (
         PROCESSED_TRANSCRIPTS_DIR,
         chunk_overlap,
         chunk_size,
