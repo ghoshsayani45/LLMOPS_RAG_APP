@@ -75,11 +75,11 @@ jobs:
             Buffer.from(token.split('.')[1], 'base64url').toString()
             );
 
-          core.info(`OIDC Subject: ${claims.sub}`);
-          core.info(`OIDC Audience: ${JSON.stringify(claims.aud)}`);
-          core.info(`Repository: ${claims.repository}`);
-          core.info(`GitHub Ref: ${claims.ref}`);
-          core.info(`Event: ${claims.event_name}`);
+            core.info(`OIDC Subject: ${claims.sub}`);
+            core.info(`OIDC Audience: ${JSON.stringify(claims.aud)}`);
+            core.info(`Repository: ${claims.repository}`);
+            core.info(`GitHub Ref: ${claims.ref}`);
+            core.info(`Event: ${claims.event_name}`);
         
         # Authenticate GitHub Actions with AWS using OIDC.
       - name: Configure AWS credentials
