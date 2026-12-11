@@ -33,11 +33,10 @@ jobs:
     env:
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       # dagshub.init() reads this and wires up MLflow auth against DagsHub.
-      #DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
+      DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
       LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
       LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
       LANGFUSE_BASE_URL: ${{ vars.LANGFUSE_BASE_URL }}
-      ADMIN_API_KEY: ${{ secrets.ADMIN_API_KEY }}
       # No interactive prompt / phone-home from DeepEval in CI.
       DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
     steps:
@@ -78,10 +77,10 @@ jobs:
     needs: experiment
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    #env:
+    env:
       # The gate only reads metrics already logged to MLflow; no OpenAI /
       # Langfuse / vector store needed. dagshub.init() needs just the token.
-      #DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
+      DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7 # v7.0.0
@@ -115,8 +114,8 @@ jobs:
     needs: regression-test
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    #env:
-     # DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
+    env:
+      DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7 # v7.0.0
@@ -150,8 +149,8 @@ jobs:
     needs: promotion-test
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    #env:
-     # DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
+    env:
+      DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
     steps:
       - name: Check out repository
         uses: actions/checkout@v7 # v7.0.0

@@ -9,6 +9,7 @@ just unlabelled). The champion is left untouched.
 """
 import dagshub
 import mlflow
+from utils.mlflow_config import configure_mlflow
 
 from utils.mlflow_utils import CHALLENGER, get_run_by_stage, reject_challenger
 
@@ -18,8 +19,10 @@ from utils.mlflow_utils import CHALLENGER, get_run_by_stage, reject_challenger
 # set the tracking server
 #mlflow.set_tracking_uri("https://dagshub.com/himanshu1703/llmops-rag-app.mlflow")
 
-mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+#mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+#mlflow.set_tracking_uri("arn:aws:sagemaker:ap-south-1:230191918380:mlflow-tracking-server/campusx-rag-mlflow-tracking-server")
 
+configure_mlflow()
 experiment_id = mlflow.get_experiment_by_name("rag-app").experiment_id
 
 challenger = get_run_by_stage(CHALLENGER, experiment_id)

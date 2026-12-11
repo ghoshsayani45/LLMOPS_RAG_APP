@@ -5,13 +5,16 @@ from config.parameter_config import params_config
 from dotenv import load_dotenv
 from langfuse import get_client
 from typing import Literal
+import os
 import json
 import mlflow
 import logging
 from logging import INFO
-import dagshub
+#import dagshub
 import json
+import boto3
 from utils.mlflow_utils import log_run_info, demote_stale_challengers
+from utils.mlflow_config import configure_mlflow
 
 # load the api keys
 load_dotenv()
@@ -109,14 +112,26 @@ if __name__ == "__main__":
     # initialize dagshub and mlflow
     #dagshub.init(repo_owner='himanshu1703', repo_name='llmops-rag-app', mlflow=True)
     
+    # session = boto3.Session(
+    #     region_name="ap-south-1"
+    # )
+    # print(
+    #     "AWS Account:",
+    #     session.client("sts").get_caller_identity()["Account"]
+    # )
+    
     
     # set the tracking server
     # mlflow.set_tracking_uri("https://dagshub.com/himanshu1703/llmops-rag-app.mlflow")
-    mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+    # mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+   # mlflow.set_tracking_uri("arn:aws:sagemaker:ap-south-1:230191918380:mlflow-tracking-server/campusx-rag-mlflow-tracking-server")
     
     # set the experiment name
-    mlflow.set_experiment("rag-app")
-    
+    #mlflow.set_experiment("rag-app")
+
+
+    configure_mlflow()
+
     # do the logging
     logger = logging.getLogger(name="MLflow logger")
     # add stream handler

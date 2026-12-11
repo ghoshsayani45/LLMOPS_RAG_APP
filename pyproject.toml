@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14"
 dependencies = [
+    "boto3>=1.44.18",
     "chromadb>=1.5.9",
     "dagshub>=0.7.3",
     "deepeval>=4.3.4",
@@ -30,8 +31,10 @@ dependencies = [
     "langfuse>=5.2.0",
     "langgraph>=1.2.22",
     "mlflow>=3.18.0",
+    "pandas>=3.1.1",
     "python-dotenv>=1.2.4",
-    "streamlit>=1.67.0",
+    "sagemaker-mlflow>=0.7.0",
+    "streamlit>=1.67.0"
 ]
 
 [project.scripts]

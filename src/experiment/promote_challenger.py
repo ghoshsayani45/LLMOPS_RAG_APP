@@ -24,7 +24,8 @@ from utils.mlflow_utils import (
 # set the tracking server
 #mlflow.set_tracking_uri("https://dagshub.com/himanshu1703/llmops-rag-app.mlflow")
 
-mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+#mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+mlflow.set_tracking_uri("arn:aws:sagemaker:ap-south-1:230191918380:mlflow-tracking-server/campusx-rag-mlflow-tracking-server")
 
 experiment_id = mlflow.get_experiment_by_name("rag-app").experiment_id
 

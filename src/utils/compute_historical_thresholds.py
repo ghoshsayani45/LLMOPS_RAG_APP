@@ -1,9 +1,9 @@
-import dagshub
 import mlflow
 from utils.mlflow_utils import get_metrics_from_runs
 import numpy as np
 from pathlib import Path
 import json
+from utils.mlflow_config import configure_mlflow
 
 ROOT_DIR = Path(__file__).parent.parent.parent
 THRES_PATH = ROOT_DIR / "thresholds.json"
@@ -43,7 +43,10 @@ def calculate_historical_threshold(metrics: list[dict[str,float]]):
 
 # Set the tracking server
 #mlflow.set_tracking_uri("https://dagshub.com/ghoshsayani45/llmops-rag-app.mlflow")
-mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+#mlflow.set_tracking_uri("http://127.0.0.1:5000/")
+#mlflow.set_tracking_uri("arn:aws:sagemaker:ap-south-1:230191918380:mlflow-tracking-server/campusx-rag-mlflow-tracking-server")
+
+configure_mlflow()
 
 experiment_id = mlflow.get_experiment_by_name("rag-app").experiment_id
 
