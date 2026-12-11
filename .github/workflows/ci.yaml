@@ -64,8 +64,11 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --frozen
+
+      - name: Debug GitHub OIDC claims
+        uses: github/actions-oidc-debugger@v1
         
-      # Authenticate GitHub Actions with AWS using OIDC.
+        # Authenticate GitHub Actions with AWS using OIDC.
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
