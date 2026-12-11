@@ -65,6 +65,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
+      - name: Debug GitHub OIDC claims
+        uses: github/actions-oidc-debugger@v1
+        
       # Authenticate GitHub Actions with AWS using OIDC.
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
@@ -117,6 +120,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
+      - name: Debug GitHub OIDC claims
+        uses: github/actions-oidc-debugger@v1
+
       # Each job runs on a fresh GitHub runner.
       # Therefore AWS authentication must be configured again.
       - name: Configure AWS credentials
@@ -165,6 +171,9 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
+      - name: Debug GitHub OIDC claims
+        uses: github/actions-oidc-debugger@v1
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
         with:
@@ -210,6 +219,9 @@ jobs:
 
       - name: Install dependencies
         run: uv sync --frozen
+      
+      - name: Debug GitHub OIDC claims
+        uses: github/actions-oidc-debugger@v1
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v6
