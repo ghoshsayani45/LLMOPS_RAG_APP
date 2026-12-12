@@ -24,7 +24,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 COPY src/api ./src/api
 COPY src/app ./src/app
 COPY src/config ./src/config
-COPY utils ./utils
+COPY src/utils ./utils
 COPY params.yaml ./
 COPY data/raw ./data/raw
 COPY docker/ingest_transcripts.py ./docker/
