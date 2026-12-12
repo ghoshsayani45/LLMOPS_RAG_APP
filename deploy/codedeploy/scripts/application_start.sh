@@ -5,8 +5,8 @@
 set -euo pipefail
 
 REGION=ap-south-1
-ACCOUNT_ID=891377050051
-SECRET_ID=api-keys
+ACCOUNT_ID=230191918380
+SECRET_ID=CampusX_RagAPP_Secrets
 APP_DIR=/opt/campusx-rag
 APP_USER=ubuntu
 ECR_REGISTRY="${ACCOUNT_ID}.dkr.ecr.${REGION}.amazonaws.com"
