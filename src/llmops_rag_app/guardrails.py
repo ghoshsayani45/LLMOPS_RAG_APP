@@ -44,7 +44,7 @@ class OnTopic(Validator):
         self.threshold = threshold
 
         # Initialize LLM chain
-        self.llm = ChatOpenAI(model="gpt-6.1-terra", temperature=0).with_structured_output(
+        self.llm = ChatOpenAI(model="gpt-6.1-terra").with_structured_output(
             schema=TopicResult
         )
         self.prompt = PromptTemplate.from_template(
@@ -108,7 +108,7 @@ class LLMJailbreak(Validator):
         super().__init__(on_fail=on_fail, threshold=threshold)
         self.threshold = threshold
 
-        self.llm = ChatOpenAI(model="gpt-6.1-terra", temperature=0).with_structured_output(
+        self.llm = ChatOpenAI(model="gpt-6.1-terra").with_structured_output(
             schema=JailbreakResult
         )
         self.prompt = PromptTemplate.from_template(
@@ -172,7 +172,7 @@ class LLMPII(Validator):
         super().__init__(on_fail=on_fail, entities=entities)
         self.entities = entities
 
-        self.llm = ChatOpenAI(model="gpt-6.1-terra", temperature=0).with_structured_output(
+        self.llm = ChatOpenAI(model="gpt-6.1-terra").with_structured_output(
             schema=PIIResult
         )
         self.prompt = PromptTemplate.from_template(

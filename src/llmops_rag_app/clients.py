@@ -28,4 +28,4 @@ handler.setFormatter(fmt=formatter)
 
 # shared llm client -- used by the RAG graph's generation step, the vector
 # store's contextual-compression retriever, and the /health dependency check
-llm = ChatOpenAI(model=app_params.llm, temperature=0)
+llm = ChatOpenAI(model=app_params.llm)

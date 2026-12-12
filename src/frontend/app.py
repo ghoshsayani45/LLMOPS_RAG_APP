@@ -20,7 +20,7 @@ st.set_page_config(
 )
 
 SESSIONS_FILE = Path(os.getenv("SESSIONS_FILE_PATH", "sessions.json"))
-_rename_llm = ChatOpenAI(model="gpt-5.4-nano", temperature=0)
+_rename_llm = ChatOpenAI(model="gpt-5.4-nano")
 
 
 # ── Session persistence (frontend-only, never sent to the backend) ─────────────
