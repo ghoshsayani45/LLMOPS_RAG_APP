@@ -22,7 +22,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # Serving code only (no experiment / eval / test code).
 COPY src/api ./src/api
-COPY src/app ./src/app
+COPY src/llmops_rag_app ./src/llmops_rag_app
 COPY src/config ./src/config
 COPY src/utils ./utils
 COPY params.yaml ./
