@@ -114,6 +114,9 @@ jobs:
           cp deploy/codedeploy/scripts/*.sh bundle/scripts/
           chmod +x bundle/scripts/*.sh
 
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+        
       - name: Upload the revision to S3
         id: rev
         run: |
