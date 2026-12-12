@@ -5,8 +5,8 @@ but deliberately never imports the RAG graph / Langfuse. Cleans data/raw -> data
 and embeds every chunk into saved-embeddings/ using the models in params.yaml.
 """
 
-from app.clients import REPO_ROOT
-from app.vector_store import (
+from llmops_rag_app.clients import REPO_ROOT
+from llmops_rag_app.vector_store import (
     PROCESSED_TRANSCRIPTS_DIR,
     chunk_overlap,
     chunk_size,
